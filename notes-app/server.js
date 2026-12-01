@@ -21,7 +21,7 @@ db.exec(`
 
 const app = express();
 app.use(express.json({ limit: '100kb' }));
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, 'frontend', 'dist')));
 
 // Validate and normalise the request body
 function parseBody(body) {
@@ -71,5 +71,9 @@ app.delete('/api/notes/:id', (req, res) => {
 });
 
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found.' }));
+
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, 'frontend', 'dist', 'index.html'));
+});
 
 app.listen(PORT, () => console.log(`Notes app running on http://localhost:${PORT}`));
