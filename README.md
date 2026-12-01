@@ -8,7 +8,9 @@ npm start          # http://localhost:3001
 ```
 
 ## Run with Docker
+```bash
 docker compose up --build   # http://localhost:3000
+```
 
 ##Data stored using SQLite
 Data is stored in a (`/data/notes.db`).
