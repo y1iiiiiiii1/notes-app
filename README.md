@@ -4,6 +4,8 @@ A simple file management system
 ## Run locally
 ```bash
 npm install
+npm --prefix frontend install
+npm run build
 npm start          # http://localhost:3001
 ```
 
